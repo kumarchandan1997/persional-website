@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Do You Love Me?</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: 'Nunito', sans-serif;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
+}
+
+body {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+
+/* CARD */
+.card {
+    width: 100%;
+    max-width: 400px;
+    min-height: 520px;
+    background: rgba(255,255,255,0.92);
+    border-radius: 22px;
+    padding: 26px 22px;
+    text-align: center;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.25);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* TEXT */
+h1 {
+    color: #ff4d6d;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 16px;
+    color: #444;
+    line-height: 1.4;
+    white-space: pre-line;
+    display: none;
+}
+
+/* IMAGE */
+img {
+    width: 100%;
+    max-width: 300px;
+    max-height: 260px;
+    object-fit: contain;
+    margin: 14px auto;
+    display: block;
+}
+
+/* BUTTONS */
+.buttons {
+    margin-top: 16px;
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+}
+
+button {
+    padding: 12px 26px;
+    font-size: 15px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    min-width: 120px;
+}
+
+/* YES / NO */
+#yesBtn {
+    background: #ff4d6d;
+    color: white;
+}
+
+#noBtn {
+    background: #e0e0e0;
+    z-index: 9999;
+    touch-action: none;
+}
+
+/* YES RESULT */
+.yes-result {
+    display: none;
+    animation: popIn 0.8s ease forwards;
+}
+
+.yes-text {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ff4d6d;
+    line-height: 1.4;
+    margin-top: 10px;
+}
+
+/* CHOCOLATE BUTTON */
+.choco-btn {
+    margin-top: 18px;
+    background: #e63946;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    font-size: 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 700;
+    box-shadow: 0 10px 20px rgba(230,57,70,0.4);
+}
+
+/* ANIMATIONS */
+@keyframes popIn {
+    0% { transform: scale(0.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* HEARTS */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    color: #ff4d6d;
+    font-size: 18px;
+    animation: floatUp 4s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-600px) scale(1.6); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1 id="question">Do you love me? 🧸💖</h1>
+
+    <img id="teddyImg">
+    <p id="teddyText"></p>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes 😍</button>
+        <button id="noBtn">No 🙄</button>
+    </div>
+
+    <!-- YES RESULT -->
+    <div class="yes-result" id="yesResult">
+        <img src="https://i.pinimg.com/736x/ba/19/7d/ba197d2e03fcbb3ddc6a1f7f38c865a2.jpg" alt="Rose Bouquet">
+        <div class="yes-text">
+            I Love You ❤️🌹<br>
+            Not just today, not just now…<br>
+            But in every heartbeat,<br>
+            every moment, every lifetime 💞<br>
+            You are my always 💖
+        </div>
+
+        <button id="chocoBtn" class="choco-btn">
+            Buy Chocolate 🍫 ₹100
+        </button>
+    </div>
+</div>
+
+<script>
+let noCount = 0;
+
+const teddyData = [
+    {
+        img: "https://i.pinimg.com/236x/04/a4/5f/04a45f8540391dd33784c77154f08b8e.jpg",
+        text: `Teddy is feeling sad 🥺💔
+Please say YES… it will make teddy smile again 💕`
+    },
+    {
+        img: "https://i.pinimg.com/736x/89/a0/94/89a094743a853f4d361159f101ae5a0e.jpg",
+        text: `Teddy brought flowers just for you 🌸🧸
+So much love in this little heart 💖`
+    },
+    {
+        img: "https://i.pinimg.com/1200x/56/4e/9a/564e9a1bcc71158b9d4678a3e883f89f.jpg",
+        text: `Can I get one tight hug please? 🧸🤗
+Teddy promises to protect you always ❤️`
+    },
+    {
+        img: "https://i.pinimg.com/736x/01/1e/23/011e23a8a289906093fa34c5cfc06729.jpg",
+        text: `Teddy brought chocolate for you 🍫😋
+Sweet like you… just say YES 😘`
+    },
+    {
+        img: "https://i.pinimg.com/736x/35/aa/10/35aa10ca90575e77499dbb938e2db484.jpg",
+        text: `Last chance baby 😭❤️
+Teddy’s heart beats only for you…
+Please don’t say NO 💕`
+    }
+];
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const teddyImg = document.getElementById("teddyImg");
+const teddyText = document.getElementById("teddyText");
+const question = document.getElementById("question");
+const yesResult = document.getElementById("yesResult");
+const chocoBtn = document.getElementById("chocoBtn");
+
+/* MOVE NO */
+function moveNoButton() {
+    noBtn.style.position = "absolute";
+    const margin = 20;
+    const x = Math.random() > 0.5 ? margin : document.documentElement.clientWidth - noBtn.offsetWidth - margin;
+    const y = Math.random() > 0.5 ? margin : document.documentElement.clientHeight - noBtn.offsetHeight - margin;
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+/* NO CLICK */
+noBtn.addEventListener("click", () => {
+    if (noCount < 5) {
+        teddyImg.src = teddyData[noCount].img;
+        teddyText.innerText = teddyData[noCount].text;
+        teddyImg.style.display = "block";
+        teddyText.style.display = "block";
+        noCount++;
+    }
+});
+
+noBtn.addEventListener("mouseenter", () => {
+    if (noCount >= 5) moveNoButton();
+});
+
+noBtn.addEventListener("touchstart", (e) => {
+    if (noCount >= 5) {
+        e.preventDefault();
+        moveNoButton();
+    }
+}, { passive: false });
+
+/* YES CLICK */
+yesBtn.addEventListener("click", () => {
+    question.style.display = "none";
+    teddyImg.style.display = "none";
+    teddyText.style.display = "none";
+    document.querySelector(".buttons").style.display = "none";
+    yesResult.style.display = "block";
+
+    // floating hearts
+    for (let i = 0; i < 10; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 3 + Math.random() * 2 + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }
+});
+
+/* BUY CHOCOLATE → WHATSAPP */
+chocoBtn.addEventListener("click", () => {
+    const phoneNumber = "919155508599"; // 👈 country code + number (NO + sign)
+
+    const message = encodeURIComponent(
+        "Hey ❤️\n" +
+        "I clicked YES 😍🌹\n" +
+        "I Love You so much 💖\n" +
+        "Chocolate treat pending 🍫😜"
+    );
+
+    const whatsappURL = `https://wa.me/${phoneNumber}?text=${message}`;
+    window.open(whatsappURL, "_blank");
+});
+</script>
+
+</body>
+</html>
